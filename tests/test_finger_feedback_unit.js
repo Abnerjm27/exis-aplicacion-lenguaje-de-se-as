@@ -69,7 +69,7 @@ const engine = new FingerFeedbackEngine().init();
   assert.strictEqual(typeof engine[m], 'function', `Falta método ${m}`);
 });
 
-// 2. Letra F: índice arriba + pulgar vertical cercano al índice, resto doblado
+// 2. Letra F: índice arriba + pulgar vertical cercano al índice, rechaza L (pulgar abierto)
 const lmF = makeBaseHand();
 extendUp(lmF, 5, 6, 8);
 lmF[4] = { x: 0.40, y: 0.43 }; // pulgar casi vertical al lado del índice
@@ -77,9 +77,13 @@ const resF = engine.evaluateLetter('F', lmF);
 assert.ok(resF.score >= 85, `F positiva esperada >= 85, obtuvo ${resF.score} (${resF.hint})`);
 const resFBad = engine.evaluateLetter('F', makeBaseHand());
 assert.ok(resFBad.score < 85, `F cerrada negativa esperada < 85, obtuvo ${resFBad.score}`);
-console.log('  ✅ [PASS] 1. Letra F aprobada y rechaza puño cerrado.');
+const lmFLWide = makeBaseHand();
+extendUp(lmFLWide, 5, 6, 8);
+lmFLWide[4] = { x: 0.25, y: 0.56 }; // pulgar abierto en L
+assert.ok(engine.evaluateLetter('F', lmFLWide).score < 85, 'F debe rechazar pulgar abierto en L');
+console.log('  ✅ [PASS] 1. Letra F aprobada y rechaza puño cerrado y L.');
 
-// 3. Letra G: puño compacto
+// 3. Letra G: puño compacto, rechaza índice apuntando o pulgar abierto (A)
 const lmG = makeBaseHand();
 const resG = engine.evaluateLetter('G', lmG);
 assert.ok(resG.score >= 85, `G positiva esperada >= 85, obtuvo ${resG.score}`);
@@ -87,69 +91,109 @@ const lmGBad = makeBaseHand();
 extendUp(lmGBad, 5, 6, 8);
 const resGBad = engine.evaluateLetter('G', lmGBad);
 assert.ok(resGBad.score < 85, `G con índice extendido esperada < 85, obtuvo ${resGBad.score}`);
-console.log('  ✅ [PASS] 2. Letra G aprobada y rechaza índice apuntando.');
+const lmGThumbOut = makeBaseHand();
+lmGThumbOut[4] = { x: 0.25, y: 0.48 };
+assert.ok(engine.evaluateLetter('G', lmGThumbOut).score < 85, 'G debe rechazar pulgar extendido (A)');
+console.log('  ✅ [PASS] 2. Letra G aprobada y rechaza índice apuntando y pulgar afuera.');
 
-// 4. Letra H: índice arriba + pulgar extendido al frente/lado
+// 4. Letra H: índice arriba + pulgar extendido al frente/lado, rechaza puño y V (dedo medio arriba)
 const lmH = makeBaseHand();
 extendUp(lmH, 5, 6, 8);
 lmH[4] = { x: 0.30, y: 0.55 }; // pulgar extendido
 const resH = engine.evaluateLetter('H', lmH);
 assert.ok(resH.score >= 85, `H positiva esperada >= 85, obtuvo ${resH.score}`);
-console.log('  ✅ [PASS] 3. Letra H aprobada.');
+assert.ok(engine.evaluateLetter('H', makeBaseHand()).score < 85, 'H debe rechazar puño cerrado');
+const lmHBadV = makeBaseHand();
+extendUp(lmHBadV, 5, 6, 8, -0.05);
+extendUp(lmHBadV, 9, 10, 12, 0.05);
+lmHBadV[4] = { x: 0.30, y: 0.55 };
+assert.ok(engine.evaluateLetter('H', lmHBadV).score < 85, 'H debe rechazar dedo medio extendido (V)');
+console.log('  ✅ [PASS] 3. Letra H aprobada y rechaza puño y V.');
 
-// 5. Letra J: meñique extendido lateralmente
+// 5. Letra J: meñique extendido lateralmente, rechaza U (índice + meñique)
 const lmJ = makeBaseHand();
 lmJ[18] = { x: 0.68, y: 0.51 };
 lmJ[20] = { x: 0.78, y: 0.48 };
 const resJ = engine.evaluateLetter('J', lmJ);
 assert.ok(resJ.score >= 85, `J positiva esperada >= 85, obtuvo ${resJ.score}`);
-console.log('  ✅ [PASS] 4. Letra J aprobada.');
+const lmJBadU = makeBaseHand();
+extendUp(lmJBadU, 5, 6, 8);
+lmJBadU[18] = { x: 0.68, y: 0.51 };
+lmJBadU[20] = { x: 0.78, y: 0.48 };
+assert.ok(engine.evaluateLetter('J', lmJBadU).score < 85, 'J debe rechazar índice extendido (U)');
+console.log('  ✅ [PASS] 4. Letra J aprobada y rechaza U.');
 
-// 6. Letra K: índice y medio en tijera con pulgar en horquilla
+// 6. Letra K: índice y medio en tijera con pulgar en horquilla, rechaza R estrecha
 const lmK = makeBaseHand();
 extendUp(lmK, 5, 6, 8, -0.06);
 extendUp(lmK, 9, 10, 12, 0.08);
 lmK[4] = { x: 0.47, y: 0.45 };
 const resK = engine.evaluateLetter('K', lmK);
 assert.ok(resK.score >= 85, `K positiva esperada >= 85, obtuvo ${resK.score} (${resK.hint})`);
-console.log('  ✅ [PASS] 5. Letra K aprobada.');
+const lmKBadNarrow = makeBaseHand();
+extendUp(lmKBadNarrow, 5, 6, 8, 0.02);
+extendUp(lmKBadNarrow, 9, 10, 12, -0.02);
+lmKBadNarrow[4] = { x: 0.47, y: 0.45 };
+assert.ok(engine.evaluateLetter('K', lmKBadNarrow).score < 85, 'K debe rechazar dedos cruzados estrechos (R)');
+console.log('  ✅ [PASS] 5. Letra K aprobada y rechaza R.');
 
-// 7. Letra M: 3 dedos hacia abajo en tridente
+// 7. Letra M: 3 dedos hacia abajo en tridente, rechaza N (solo 2 abajo) y W (3 arriba)
 const lmM = makeHandFacingDown();
 extendDown(lmM, 5, 6, 8, -0.07);
 extendDown(lmM, 9, 10, 12, 0.0);
 extendDown(lmM, 13, 14, 16, 0.07);
 const resM = engine.evaluateLetter('M', lmM);
 assert.ok(resM.score >= 85, `M positiva esperada >= 85, obtuvo ${resM.score} (${resM.hint})`);
-console.log('  ✅ [PASS] 6. Letra M aprobada.');
+const lmMN = makeHandFacingDown();
+extendDown(lmMN, 5, 6, 8, -0.05);
+extendDown(lmMN, 9, 10, 12, 0.06);
+assert.ok(engine.evaluateLetter('M', lmMN).score < 85, 'M debe rechazar 2 dedos abajo (N)');
+const lmMW = makeBaseHand();
+extendUp(lmMW, 5, 6, 8, -0.06);
+extendUp(lmMW, 9, 10, 12, 0.0);
+extendUp(lmMW, 13, 14, 16, 0.06);
+assert.ok(engine.evaluateLetter('M', lmMW).score < 85, 'M debe rechazar 3 dedos arriba (W)');
+console.log('  ✅ [PASS] 6. Letra M aprobada y rechaza N y W.');
 
-// 8. Letra N: 2 dedos hacia abajo en V invertida
+// 8. Letra N: 2 dedos hacia abajo en V invertida, rechaza M (3 abajo) y V (2 arriba)
 const lmN = makeHandFacingDown();
 extendDown(lmN, 5, 6, 8, -0.05);
 extendDown(lmN, 9, 10, 12, 0.06);
 const resN = engine.evaluateLetter('N', lmN);
 assert.ok(resN.score >= 85, `N positiva esperada >= 85, obtuvo ${resN.score} (${resN.hint})`);
-console.log('  ✅ [PASS] 7. Letra N aprobada.');
+assert.ok(engine.evaluateLetter('N', lmM).score < 85, 'N debe rechazar 3 dedos abajo (M)');
+const lmNV = makeBaseHand();
+extendUp(lmNV, 5, 6, 8, -0.05);
+extendUp(lmNV, 9, 10, 12, 0.06);
+assert.ok(engine.evaluateLetter('N', lmNV).score < 85, 'N debe rechazar dedos apuntando arriba (V)');
+console.log('  ✅ [PASS] 7. Letra N aprobada y rechaza M y V.');
 
-// 9. Letra P: solo dedo medio colgando hacia abajo
+// 9. Letra P: solo dedo medio colgando hacia abajo, rechaza N (índice y medio abajo)
 const lmP = makeHandFacingDown();
 extendDown(lmP, 9, 10, 12, 0.0);
 const resP = engine.evaluateLetter('P', lmP);
 assert.ok(resP.score >= 85, `P positiva esperada >= 85, obtuvo ${resP.score} (${resP.hint})`);
-console.log('  ✅ [PASS] 8. Letra P aprobada.');
+assert.ok(engine.evaluateLetter('P', lmN).score < 85, 'P debe rechazar índice extendido hacia abajo (N)');
+console.log('  ✅ [PASS] 8. Letra P aprobada y rechaza N.');
 
-// 10. Lote 2 (Q, R, S, T, W, Z)
+// 10. Lote 2 (Q, R, S, T, W, Z) — positivos y negativos de confusión
 const lmQ = makeBaseHand();
-lmQ[4] = { x: 0.44, y: 0.56 }; lmQ[8] = { x: 0.45, y: 0.55 };
+lmQ[4] = { x: 0.44, y: 0.56 }; lmQ[8] = { x: 0.45, y: 0.55 }; // pinza LSC70 (arriba o abajo)
 assert.ok(engine.evaluateLetter('Q', lmQ).score >= 85, 'Q positiva esperada >= 85');
+const lmQBadOpen = makeBaseHand();
+extendUp(lmQBadOpen, 5, 6, 8);
+extendUp(lmQBadOpen, 9, 10, 12);
+assert.ok(engine.evaluateLetter('Q', lmQBadOpen).score < 85, 'Q debe rechazar mano abierta');
 
 const lmR = makeBaseHand();
 extendUp(lmR, 5, 6, 8, 0.02);
 extendUp(lmR, 9, 10, 12, -0.02);
 assert.ok(engine.evaluateLetter('R', lmR).score >= 85, 'R positiva esperada >= 85');
+assert.ok(engine.evaluateLetter('R', lmNV).score < 85, 'R debe rechazar V abierta');
 
 const lmS = makeBaseHand();
 assert.ok(engine.evaluateLetter('S', lmS).score >= 85, 'S positiva esperada >= 85');
+assert.ok(engine.evaluateLetter('S', lmMW).score < 85, 'S debe rechazar mano abierta');
 
 const lmT = makeBaseHand();
 assert.ok(engine.evaluateLetter('T', lmT).score >= 85, 'T positiva esperada >= 85');
@@ -164,11 +208,38 @@ extendUp(lmW, 5, 6, 8, -0.06);
 extendUp(lmW, 9, 10, 12, 0.0);
 extendUp(lmW, 13, 14, 16, 0.06);
 assert.ok(engine.evaluateLetter('W', lmW).score >= 85, 'W positiva esperada >= 85');
+const lmWB = makeBaseHand();
+extendUp(lmWB, 5, 6, 8);
+extendUp(lmWB, 9, 10, 12);
+extendUp(lmWB, 13, 14, 16);
+extendUp(lmWB, 17, 18, 20);
+assert.ok(engine.evaluateLetter('W', lmWB).score < 85, 'W debe rechazar 4 dedos arriba (B)');
+assert.ok(engine.evaluateLetter('W', lmM).score < 85, 'W debe rechazar 3 dedos abajo (M)');
 
-const lmZ = makeBaseHand();
-extendUp(lmZ, 5, 6, 8);
-assert.ok(engine.evaluateLetter('Z', lmZ).score >= 85, 'Z positiva esperada >= 85');
-console.log('  ✅ [PASS] 9. Lote 2 (Q, R, S, T, W, Z) aprobado.');
+const lmZSingle = makeBaseHand();
+extendUp(lmZSingle, 5, 6, 8);
+assert.ok(engine.evaluateLetter('Z', lmZSingle).score >= 85, 'Z con índice único esperada >= 85');
+const lmZTwoJoined = makeBaseHand();
+extendUp(lmZTwoJoined, 5, 6, 8, 0.01);
+extendUp(lmZTwoJoined, 9, 10, 12, -0.02); // índice + medio juntos (LSC70 Z.jpg)
+assert.ok(engine.evaluateLetter('Z', lmZTwoJoined).score >= 85, 'Z con índice y medio juntos LSC70 esperada >= 85');
+assert.ok(engine.evaluateLetter('Z', lmNV).score < 85, 'Z debe rechazar V abierta');
+assert.ok(engine.evaluateLetter('Z', makeBaseHand()).score < 85, 'Z debe rechazar puño cerrado');
+console.log('  ✅ [PASS] 9. Lote 2 (Q, R, S, T, W, Z) aprobado con pares de confusión.');
+
+// 11. Trayectorias dinámicas MediaPipe en SIGNS_DATA para letras J y Z
+const letterJ = window.SIGNS_DATA.letters.find(l => l.id === 'J');
+const letterZ = window.SIGNS_DATA.letters.find(l => l.id === 'Z');
+assert.ok(letterJ && letterJ.trajectory && letterJ.trajectory.enabled === true, 'Letra J debe tener trajectory.enabled === true');
+assert.strictEqual(letterJ.trajectory.trackingLandmark, 20, 'Letra J debe rastrear landmark 20 (meñique)');
+assert.strictEqual(letterJ.trajectory.points.length, 3, 'Letra J debe definir 3 puntos');
+assert.ok(letterJ.trajectory.bodyZone && letterJ.trajectory.points.every(p => p.anchor && typeof p.dx === 'number' && typeof p.dy === 'number'));
+
+assert.ok(letterZ && letterZ.trajectory && letterZ.trajectory.enabled === true, 'Letra Z debe tener trajectory.enabled === true');
+assert.strictEqual(letterZ.trajectory.trackingLandmark, 8, 'Letra Z debe rastrear landmark 8 (índice)');
+assert.strictEqual(letterZ.trajectory.points.length, 4, 'Letra Z debe definir 4 puntos');
+assert.ok(letterZ.trajectory.bodyZone && letterZ.trajectory.points.every(p => p.anchor && typeof p.dx === 'number' && typeof p.dy === 'number'));
+console.log('  ✅ [PASS] 10. Trayectorias MediaPipe de letras dinámicas J y Z verificadas.');
 
 // 11. Diagnósticos granulares en las 24 letras
 const letters24 = [

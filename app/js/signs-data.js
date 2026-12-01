@@ -320,7 +320,17 @@ const SIGNS_DATA = {
       hasRealVideo: false,
       hasAnime: true,
       rules: { type: 'j_shape', height: 'any' },
-      trajectory: { enabled: false }
+      trajectory: {
+        enabled: true,
+        bodyZone: 'Pecho Superior',
+        trackingLandmark: 20, // Yema del meñique
+        hitRadius: 0.15,
+        points: [
+          { id: 1, x: 0.42, y: 0.44, anchor: 'chest', dx: -0.08, dy: -0.16, label: 'Inicio J' },
+          { id: 2, x: 0.42, y: 0.62, anchor: 'chest', dx: -0.08, dy: 0.02, label: 'Bajada' },
+          { id: 3, x: 0.54, y: 0.60, anchor: 'chest', dx: 0.04, dy: 0.0, label: 'Curva J' }
+        ]
+      }
     },
     {
       id: 'K',
@@ -496,7 +506,18 @@ const SIGNS_DATA = {
       hasRealVideo: false,
       hasAnime: true,
       rules: { type: 'z_shape', height: 'any' },
-      trajectory: { enabled: false }
+      trajectory: {
+        enabled: true,
+        bodyZone: 'Pecho Central',
+        trackingLandmark: 8, // Yema del índice
+        hitRadius: 0.15,
+        points: [
+          { id: 1, x: 0.36, y: 0.44, anchor: 'chest', dx: -0.14, dy: -0.16, label: 'Arriba Izq.' },
+          { id: 2, x: 0.60, y: 0.44, anchor: 'chest', dx: 0.10, dy: -0.16, label: 'Trazo Superior' },
+          { id: 3, x: 0.38, y: 0.64, anchor: 'chest', dx: -0.12, dy: 0.04, label: 'Diagonal' },
+          { id: 4, x: 0.62, y: 0.64, anchor: 'chest', dx: 0.12, dy: 0.04, label: 'Trazo Inferior' }
+        ]
+      }
     }
   ]
 };
