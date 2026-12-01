@@ -64,6 +64,22 @@ Para mantener una consistencia visual perfecta con la **Hoja de Personaje Oficia
 | **O** | Letra | `fotos/O_ref.jpg` | Cuatro dedos curvados tocando la yema del pulgar formando un círculo O | `app/videos/anime/O_body.mp4` |
 | **U** | Letra | `fotos/U_ref.jpg` | Dedos índice y medio erguidos y unidos (paralelos sin separación en V) | `app/videos/anime/U_body.mp4` |
 | **V** | Letra | `fotos/V_ref.jpg` | Índice y medio abiertos en V (victoria), anular y meñique sujetos | `app/videos/anime/V_body.mp4` |
+| **F** | Letra | `fotos/F_ref.jpg` | Índice vertical arriba, pulgar erguido paralelo junto al borde de la palma/índice (NO abierto en L) y medio/anular/meñique doblados en escalón | `app/videos/anime/F_body.mp4` |
+| **G** | Letra | `fotos/G_ref.jpg` | Brazo derecho proyectado hacia adelante en escorzo 3D (codo bajo junto a la cintura), puño cerrado en el plano medio-bajo del torso con separación espacial de la camiseta, dorso arriba-izquierda | `app/videos/anime/G_body.mp4` |
+| **H** | Letra | `fotos/H_ref.jpg` | Mano derecha lateral frente a clavícula con índice vertical arriba, pulgar apuntando al frente hacia cámara y dedos restantes recogidos | `app/videos/anime/H_body.mp4` |
+| **J** | Letra | `fotos/J_ref.jpg` | Seña dinámica: trazo en curva de 'J' terminando con dorso del puño al frente y meñique extendido hacia la derecha | `app/videos/anime/J_body.mp4` |
+| **K** | Letra | `fotos/K_ref.jpg` | Mano en tijera lateral en pecho alto: índice diagonal arriba-derecha, medio diagonal abajo-derecha y pulgar en el centro | `app/videos/anime/K_body.mp4` |
+| **M** | Letra | fotos/M_ref.jpg | Tres dedos (índice, medio, anular) curvados juntos hacia abajo descansando sobre el pulgar | pp/videos/anime/M_body.mp4 |
+| **N** | Letra | fotos/N_ref.jpg | Dos dedos (índice y medio) curvados juntos hacia abajo descansando sobre el pulgar | pp/videos/anime/N_body.mp4 |
+| **P** | Letra | fotos/P_ref.jpg | Tijera invertida en ángulo recto: índice horizontal al frente y medio vertical hacia abajo con pulgar en la base | pp/videos/anime/P_body.mp4 |
+| **Q** | Letra | `fotos/Q_ref.jpg` | Pinza/gancho invertido hacia abajo formado por pulgar e índice en el plano torácico | pp/videos/anime/Q_body.mp4 |
+| **R** | Letra | `fotos/R_ref.jpg` | Dedos índice y medio erguidos verticales y cruzados entre sí (dedos entrelazados de la suerte) | pp/videos/anime/R_body.mp4 |
+| **S** | Letra | `fotos/S_ref.jpg` | Puño cerrado compacto con el pulgar doblado horizontalmente cruzando sobre el frente de los dedos | pp/videos/anime/S_body.mp4 |
+| **T** | Letra | `fotos/T_ref.jpg` | Puño cerrado con el pulgar insertado verticalmente asomando entre el dedo índice y el medio | pp/videos/anime/T_body.mp4 |
+| **W** | Letra | `fotos/W_ref.jpg` | Tres dedos (índice, medio, anular) erguidos en abanico abierto formando una W | pp/videos/anime/W_body.mp4 |
+| **X** | Letra | `fotos/X_ref.jpg` | Puño cerrado con el dedo índice curvado en gancho hacia arriba | pp/videos/anime/X_body.mp4 |
+| **Y** | Letra | `fotos/Y_ref.jpg` | Gesto de cuerno/shaka: pulgar y meñique extendidos lateralmente con dedos centrales recogidos | pp/videos/anime/Y_body.mp4 |
+| **Z** | Letra | `fotos/Z_ref.jpg` | Seña dinámica: dedo índice extendido al frente trazando en el aire la trayectoria de la letra Z | pp/videos/anime/Z_body.mp4 |
 
 ---
 
@@ -456,8 +472,8 @@ Plano medio mostrando torso y rostro. Letra dactilológica 'F' (LSC70AN):
 La mano derecha se eleva frente a la barbilla/boca con la palma orientada hacia adelante hacia la cámara.
 ANATOMÍA CANÓNICA LSC70:
 1. El dedo índice se mantiene completamente erguido y vertical hacia arriba.
-2. El dedo pulgar está EXTENDIDO Y ABIERTO hacia el lateral exterior/arriba (¡NO está recogido ni doblado sobre la palma!).
-3. Los otros tres dedos (medio, anular y meñique) se curvan hacia adelante en un arco abierto escalonado (simulando los trazos horizontales de la letra F).
+2. El dedo pulgar apunta CASI VERTICAL hacia arriba (~10°-15°), pegado en paralelo al borde derecho de la palma y a la base del índice hasta la mitad de su altura (¡NO abierto lateralmente a 70°-90° como una 'L', y NO cruzado sobre la palma!).
+3. Los otros tres dedos (medio, anular y meñique) se doblan hacia adelante y abajo en escalón descendente sobre la parte superior izquierda de la palma.
 Mantiene la postura estática y nítida durante 1.8 segundos (fotos/F_ref.jpg). 5 dedos anatómicamente perfectos, iluminación difusa de estudio, bucle fluido a 24 fps.
 ```
 
@@ -468,10 +484,417 @@ Medium shot framing torso and face. Canonical manual alphabet letter 'F' (LSC70A
 The right hand is raised in front of the chin/mouth with the palm facing forward toward the camera.
 CANONICAL LSC70 ANATOMY:
 1. The index finger points straight vertically upward.
-2. The thumb is EXTENDED AND OPEN pointing outward/laterally (NOT curled or tucked across the palm!).
-3. The other three fingers (middle, ring, pinky) are curved forward in an open, cascading arch (mimicking the horizontal crossbars of letter F).
+2. The thumb stands ALMOST VERTICALLY UPWARD (~10°-15°), held close and parallel alongside the right palm border and index base reaching mid-index height (NOT splayed wide out at 70°-90° like an 'L', and NOT curled across the palm!).
+3. The other three fingers (middle, ring, pinky) curl neatly forward and downward in a tight descending step over the upper-left palm.
 Holds the canonical pose steadily for 1.8s matching reference (fotos/F_ref.jpg). Flawless 5-finger anatomy, studio lighting, smooth 24 fps loop.
 ```
+
+---
+
+### 22. Seña: G (Dactilología LSC70)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'G' (dataset oficial LSC70):
+El brazo derecho se proyecta hacia adelante desde el codo ubicado a la altura de la cintura/torso bajo, extendiendo el antebrazo en marcado escorzo tridimensional hacia la cámara (la mano flota en el espacio con clara separación del pecho, NO apoyada contra la camiseta):
+ANATOMÍA CANÓNICA LSC70:
+1. El puño está completamente cerrado y compacto en el plano medio-bajo del torso (por debajo de la línea del pecho, alineado con el ombligo/abdomen).
+2. El dorso de la mano y los nudillos se orientan con inclinación natural diagonal hacia arriba-izquierda (~40°), con el pulgar recogido y plegado firmemente sobre los dedos flexionados.
+3. PROHIBIDO apuntar con el dedo índice hacia el espectador (no señalar ni simular pistola).
+4. PROHIBIDO apoyar la mano o la muñeca contra el pecho; debe apreciarse claramente el antebrazo avanzando hacia el frente en perspectiva 3D.
+Mantiene la postura estática estable durante 1.8 segundos coincidiendo con la referencia (fotos/G_ref.jpg). 5 dedos anatómicamente definidos, iluminación limpia de estudio, bucle continuo a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and smiling face. Canonical manual alphabet letter 'G' (LSC70 dataset):
+The right arm reaches smoothly forward from the elbow positioned low near the waist, extending the forearm in strong 3D foreshortening toward the camera (the hand hovers in space with distinct depth separation from the shirt, NOT resting or pressed against the chest):
+CANONICAL LSC70 ANATOMY:
+1. The fist is fully compact and closed at lower-torso/abdomen height (positioned lower than the upper chest, aligned naturally in front of mid-body).
+2. The back of the hand and knuckles tilt naturally at ~40° upward and to the viewer's left, with the thumb tucked and folded neatly across the curled fingers.
+3. STRICTLY FORBIDDEN to point with the index finger toward the viewer (no gun gesture, no index pointing).
+4. STRICTLY FORBIDDEN to press the hand flat against the chest; the forearm must visibly extend forward into the 3D space toward the camera.
+Holds the canonical pose steadily for 1.8s matching reference (fotos/G_ref.jpg). Crisp 5-finger anatomy, clean studio lighting, seamless 24 fps loop.
+```
+
+---
+
+### 23. Seña: H (Dactilología LSC70)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'H' (dataset oficial LSC70):
+La mano derecha se eleva en el aire frente a la clavícula/pecho superior (sin tocar el mentón ni la cara) en vista lateral 3/4 con la palma girada hacia adentro del cuerpo (NO palma plana de frente):
+ANATOMÍA CANÓNICA LSC70:
+1. El contorno exterior izquierdo de la mano sube recto con el dedo índice completamente vertical apuntando hacia arriba.
+2. El pulgar se proyecta horizontalmente recto hacia adelante en dirección directa a la cámara (escorzo frontal con yema/uña visible en primer plano).
+3. Los dedos medio, anular y meñique permanecen recogidos debajo hacia la parte inferior derecha de la mano.
+Mantiene la postura nítida y estática durante 1.8 segundos coincidiendo con la referencia (fotos/H_ref.jpg). 5 dedos anatómicamente consistentes, bucle continuo a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'H' (LSC70 dataset):
+The right hand is raised in mid-air in front of the right collarbone / upper chest (clear of the chin and face) turned in a 3/4 lateral inward angle with the palm rotated medially toward the chest (NOT flat palm facing camera):
+CANONICAL LSC70 ANATOMY:
+1. The smooth outer-left hand contour continues into the index finger pointing straight vertically upward.
+2. The thumb projects horizontally forward directly toward the camera lens in clear foreshortened depth.
+3. Middle, ring, and pinky fingers are curled compactly downward beneath on the lower-right side.
+Holds the canonical pose steadily for 1.8s matching reference (fotos/H_ref.jpg). Accurate 5-finger anatomy, clean studio lighting, seamless 24 fps loop.
+```
+
+---
+
+### 24. Seña: J (Dactilología LSC70 — Seña Dinámica)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos (60 frames a 24 fps). Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica dinámica 'J' (dataset oficial LSC70):
+La mano derecha comienza elevada a la altura del hombro/pecho superior con el puño cerrado y el meñique extendido, ejecutando un trazo suave en forma de letra 'J' hacia abajo y en curva hacia el centro del pecho:
+ANATOMÍA Y TRAYECTORIA CANÓNICA LSC70:
+1. Durante la curva principal de la 'J', la muñeca rota hacia adentro dejando el dorso del puño y los nudillos superiores apuntando hacia el frente a la altura del pecho.
+2. Los dedos índice, medio, anular y pulgar permanecen firmemente cerrados hacia el torso (dorso liso hacia la cámara).
+3. Únicamente el dedo meñique se extiende hacia la derecha del espectador en ligero ángulo ascendente (~30°), coincidiendo con la captura clave (fotos/J_ref.jpg), y regresa suavemente al punto inicial para cerrar el bucle sin saltos.
+Movimiento fluido y constante, 5 dedos anatómicamente perfectos, bucle continuo a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video (60 frames at 24 fps). Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Dynamic manual alphabet letter 'J' (LSC70 dataset):
+Sol raises his right hand in front of his upper chest and smoothly traces the curved stroke of a lowercase 'J' downward and inward in the air:
+CANONICAL LSC70 TRAJECTORY & ANATOMY:
+1. Through the canonical lower arc of the 'J', the right wrist pronates so the dorsal back of the closed fist and four rounded top knuckles face directly forward toward the camera.
+2. Index, middle, ring fingers and thumb stay neatly curled inward toward his chest.
+3. Only the small pinky finger extends outward to the viewer's right angled slightly upward (~30°), holding cleanly through the key dataset pose (fotos/J_ref.jpg) before returning smoothly to restart the loop.
+Fluid motion without jitter, clean 5-finger anatomy, seamless 24 fps loop.
+```
+
+---
+
+### 25. Seña: K (Dactilología LSC70)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'K' (dataset oficial LSC70):
+La mano derecha se sitúa en el pecho alto debajo del mentón con el antebrazo inclinado diagonalmente hacia la derecha:
+ANATOMÍA CANÓNICA LSC70:
+1. El dedo índice apunta en diagonal hacia arriba y a la derecha (~35°-40°) cerca del mentón.
+2. El dedo medio apunta en diagonal hacia abajo y a la derecha (~45°) hacia el centro del pecho formando una abertura en V/tijera lateral.
+3. El pulgar, corto y natural, se apoya encajado dentro de la horquilla entre la base del índice y del dedo medio.
+4. Los dedos anular y meñique permanecen doblados y recogidos en el costado izquierdo de la palma (vista del espectador).
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (fotos/K_ref.jpg). Exactamente 5 dedos anatómicamente correctos, bucle fluido a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'K' (LSC70 dataset):
+The right hand is positioned at upper chest level just below the chin with the forearm angled diagonally toward center-chest:
+CANONICAL LSC70 ANATOMY:
+1. The index finger points diagonally up-right (~35-40 degrees) toward the chin.
+2. The middle finger points diagonally down-right (~45 degrees) toward the center chest, forming a crisp open lateral V/scissors shape.
+3. A short, natural thumb rests snugly inside the base of the V-cleft against the middle finger.
+4. Only the ring and pinky fingers stay neatly curled on the viewer's left side of the hand.
+Holds the canonical pose steadily for 1.8s matching reference (fotos/K_ref.jpg). Strictly 5 anatomically accurate fingers, seamless 24 fps loop.
+```
+
+---
+
+### 26. Seña: M (Dactilología LSC70)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'M' (dataset oficial LSC70):
+El brazo derecho se eleva con el codo a la altura del hombro y el antebrazo cruzando horizontalmente el pecho superior. La muñeca se flexiona en ángulo recto hacia abajo (90°):
+ANATOMÍA CANÓNICA LSC70:
+1. Tres dedos (índice, medio y anular) descienden completamente extendidos y separados en un abanico abierto simétrico (tridente invertido formando la letra "M").
+2. El dedo índice se inclina hacia la izquierda del espectador, el dedo medio desciende vertical y el anular se inclina hacia la derecha del espectador (abducción clara, NO dedos pegados).
+3. El pulgar y el dedo meñique permanecen firmemente recogidos y ocultos hacia el interior de la palma.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (fotos/M_ref.jpg). 5 dedos anatómicamente correctos, bucle continuo a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'M' (LSC70 dataset):
+The right arm is raised with the elbow elevated at shoulder height and the forearm crossing horizontally across the upper chest. The wrist is flexed 90 degrees downward:
+CANONICAL LSC70 ANATOMY:
+1. Three fingers (index, middle, and ring) point straight downward and are splayed widely apart in an open symmetrical fan / trident forming the letter "M".
+2. The index finger angles toward viewer's left, middle finger points straight down, and ring finger angles toward viewer's right (clear finger separation, NOT glued or touching).
+3. The thumb and pinky finger remain tucked securely against the palm.
+Holds the canonical pose steadily for 1.8s matching reference (fotos/M_ref.jpg). Clean 5-finger anatomy, seamless 24 fps loop.
+```
+
+---
+
+### 27. Seña: N (Dactilología LSC70)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'N' (dataset oficial LSC70):
+El brazo derecho se eleva con el codo al nivel del hombro y el antebrazo cruzando horizontalmente el pecho. La muñeca se dobla 90° hacia abajo:
+ANATOMÍA CANÓNICA LSC70:
+1. Dos dedos (índice y medio) descienden completamente extendidos y separados en forma de "V" invertida (símbolo de victoria apuntando hacia abajo).
+2. Existe una separación angular nítida de ~30°-40° entre el índice y el medio (NO dedos paralelos ni pegados).
+3. Los dedos anular, meñique y pulgar permanecen doblados y recogidos firmemente contra la palma.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (fotos/N_ref.jpg). Bucle continuo a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'N' (LSC70 dataset):
+The right arm is elevated with the elbow at shoulder level and forearm extending horizontally across the chest. The wrist is flexed 90 degrees downward:
+CANONICAL LSC70 ANATOMY:
+1. Two fingers (index and middle) extend straight downward, separated in an inverted "V" shape (downward victory sign).
+2. A distinct angular spread of ~30-40 degrees separates the index and middle fingers (NOT parallel or touching).
+3. The ring finger, pinky finger, and thumb remain tightly folded against the palm.
+Holds the canonical pose steadily for 1.8s matching reference (fotos/N_ref.jpg). Seamless 24 fps loop.
+```
+
+---
+
+### 28. Seña: P (Dactilología LSC70)
+**Español:**
+```text
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'P' (dataset oficial LSC70):
+El codo derecho se ubica abajo y abierto hacia el costado derecho. El antebrazo sube en diagonal a ~35°-40° hacia la barbilla:
+ANATOMÍA CANÓNICA LSC70:
+1. La mano derecha se sitúa directamente debajo del mentón con el puño cerrado horizontal y los nudillos orientados al frente.
+2. Únicamente un dedo (el dedo medio) cuelga verticalmente hacia abajo como un péndulo frente a la garganta.
+3. El dedo índice, pulgar, anular y meñique permanecen cerrados en el puño horizontal de apoyo bajo la mandíbula.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (fotos/P_ref.jpg). Bucle a 24 fps.
+```
+
+**English:**
+```text
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'P' (LSC70 dataset):
+The right elbow stays low and flared outward to the right side. The right forearm extends diagonally upward at ~35-40 degrees toward the chin:
+CANONICAL LSC70 ANATOMY:
+1. The right hand rests directly under the chin in a horizontal fist with knuckles facing forward.
+2. Only one finger (the middle finger) hangs straight downward like a pendulum in front of the throat.
+3. The index, thumb, ring, and pinky fingers remain closed in the horizontal supporting fist below the jaw.
+Holds the canonical pose steadily for 1.8s matching reference (fotos/P_ref.jpg). Seamless 24 fps loop.
+```
+
+---
+
+### 29. Seña: Q (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'Q' (dataset oficial LSC70):
+La mano derecha se ubica en el pecho medio/bajo orientada hacia abajo:
+ANATOMÍA CANÓNICA LSC70:
+1. El dedo índice y el pulgar forman una pinza o semicírculo curvado apuntando hacia el suelo.
+2. Los dedos medio, anular y meñique permanecen doblados firmemente contra la palma.
+3. La muñeca se inclina suavemente hacia abajo para mostrar la pinza invertida con claridad tridimensional.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/Q_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'Q' (LSC70 dataset):
+The right hand is held at mid/lower-chest angled downward:
+CANONICAL LSC70 ANATOMY:
+1. The index finger and thumb form a downward-pointing curved pinch/claw aiming toward the floor.
+2. Middle, ring, and pinky fingers are tucked securely into the palm.
+3. The wrist tilts naturally downward to display the inverted pinch clearly in 3D perspective.
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/Q_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 30. Seña: R (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'R' (dataset oficial LSC70):
+La mano derecha se eleva frente a la clavícula con la palma orientada hacia el frente:
+ANATOMÍA CANÓNICA LSC70:
+1. Los dedos índice y medio se extienden verticalmente hacia arriba y se cruzan entre sí (el dedo medio cruza ceñido por delante del índice, gesto clásico de dedos cruzados).
+2. El pulgar sujeta los dedos anular y meñique que permanecen doblados sobre la palma.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/R_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'R' (LSC70 dataset):
+The right hand is raised near collarbone height with palm facing forward:
+CANONICAL LSC70 ANATOMY:
+1. Index and middle fingers are extended vertically upward and tightly crossed over each other (classic crossed-fingers gesture).
+2. The thumb holds down the ring and pinky fingers curled against the palm.
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/R_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 31. Seña: S (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'S' (dataset oficial LSC70):
+La mano derecha forma un puño cerrado frente al pecho medio con la palma/dorso orientado al frente:
+ANATOMÍA CANÓNICA LSC70:
+1. Los cuatro dedos (índice, medio, anular y meñique) se cierran en un puño sólido y compacto.
+2. El pulgar se dobla horizontalmente cruzando POR DELANTE de las falanges de los dedos doblados (atravesando el frente del puño, a diferencia de la letra A donde el pulgar queda al lateral).
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/S_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'S' (LSC70 dataset):
+The right hand forms a compact closed fist at mid-chest facing forward:
+CANONICAL LSC70 ANATOMY:
+1. All four fingers are curled tightly into a solid, compact fist.
+2. The thumb wraps horizontally across the FRONT of the curled fingers (across index and middle knuckles, distinct from letter A where thumb rests laterally).
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/S_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 32. Seña: T (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'T' (dataset oficial LSC70):
+La mano derecha forma un puño frente al pecho medio:
+ANATOMÍA CANÓNICA LSC70:
+1. El pulgar se inserta verticalmente hacia arriba asomando su yema entre el dedo índice y el dedo medio doblados.
+2. El dedo índice se dobla por encima del pulgar sujetándolo.
+3. Los dedos medio, anular y meñique permanecen doblados en el puño.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/T_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'T' (LSC70 dataset):
+The right hand forms a fist at mid-chest:
+CANONICAL LSC70 ANATOMY:
+1. The thumb tucks upward between the curled index and middle fingers, with its tip protruding visibly between them.
+2. The index finger folds over the thumb, securing it.
+3. Middle, ring, and pinky fingers are tucked into the fist.
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/T_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 33. Seña: W (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'W' (dataset oficial LSC70):
+La mano derecha se eleva al lateral del pecho con la palma orientada al frente:
+ANATOMÍA CANÓNICA LSC70:
+1. Tres dedos (índice, medio y anular) se extienden rectos hacia arriba separados en ángulo simétrico formando una letra 'W' o tridente.
+2. El pulgar se dobla sobre la palma sujetando la punta del dedo meñique doblado.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/W_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'W' (LSC70 dataset):
+The right hand is raised beside the chest with palm facing forward:
+CANONICAL LSC70 ANATOMY:
+1. Three fingers (index, middle, and ring) are extended vertically straight and splayed in a clean, symmetrical 'W' trident shape.
+2. The thumb folds over the palm holding down the curled pinky finger.
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/W_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 34. Seña: X (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'X' (dataset oficial LSC70):
+La mano derecha se sitúa frente al pecho en vista 3/4 lateral:
+ANATOMÍA CANÓNICA LSC70:
+1. El dedo índice se curva formando un gancho o garfio (primera falange erguida, falanges media y distal flexionadas hacia adelante/abajo).
+2. Los dedos medio, anular y meñique permanecen completamente recogidos en el puño.
+3. El pulgar descansa apoyado lateralmente contra el puño debajo del gancho del índice.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/X_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'X' (LSC70 dataset):
+The right hand is held in front of the chest in a 3/4 lateral view:
+CANONICAL LSC70 ANATOMY:
+1. The index finger is curled into a hook/claw (proximal phalanx raised, middle and distal phalanges bent forward/downward).
+2. Middle, ring, and pinky fingers are fully curled into the fist.
+3. The thumb rests along the side of the fist beneath the index hook.
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/X_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 35. Seña: Y (Dactilología LSC70)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'Y' (dataset oficial LSC70):
+La mano derecha se ubica al frente del pecho con la palma orientada hacia el frente:
+ANATOMÍA CANÓNICA LSC70:
+1. El pulgar y el meñique se extienden lateralmente en extremos opuestos formando una silueta de 'Y' (signo shaka o cuerno hawaiano).
+2. Los dedos índice, medio y anular permanecen firmemente doblados contra la palma.
+Mantiene la postura estática nítida durante 1.8 segundos coincidiendo con la referencia (`fotos/Y_ref.jpg`). Bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'Y' (LSC70 dataset):
+The right hand is held in front of the chest facing forward:
+CANONICAL LSC70 ANATOMY:
+1. The thumb and pinky finger extend outward in opposite directions, forming a distinct 'Y' / shaka silhouette.
+2. Index, middle, and ring fingers are firmly curled into the palm.
+Holds the canonical pose steadily for 1.8s matching reference (`fotos/Y_ref.jpg`). Seamless 24 fps loop.
+`
+
+---
+
+### 36. Seña: Z (Dactilología LSC70 — Seña Dinámica)
+**Español:**
+``	ext
+Video en bucle continuo de 2.5 segundos. Tutor anime de Lengua de Señas Colombiana (Sol, estilo cel-shading nítido, chaqueta gris pizarra con detalles teal sobre camiseta carbón, fondo neutro #0d1522).
+Plano medio mostrando torso y rostro. Letra dactilológica 'Z' (dataset oficial LSC70):
+Seña dinámica en el espacio aéreo frente al pecho:
+ANATOMÍA Y DINÁMICA CANÓNICA LSC70:
+1. Mano en puño con el dedo índice derecho extendido apuntando al frente hacia el interlocutor.
+2. Movimiento: El índice traza en el aire con fluidez los tres trazos de la letra 'Z' frente al torso:
+   - Trazo 1: Línea horizontal de izquierda a derecha.
+   - Trazo 2: Diagonal descendente de derecha a izquierda.
+   - Trazo 3: Línea horizontal de izquierda a derecha en la base.
+3. Pausa 0.4 segundos en la posición final marcando la letra con precisión anatómica antes de retornar suavemente al inicio.
+Movimiento nítido sin vacilación, 5 dedos correctamente modelados, iluminación de estudio, bucle a 24 fps.
+`
+
+**English:**
+``	ext
+Seamless 2.5-second loop video. Anime Colombian Sign Language tutor (Sol, crisp cel-shaded anime style, slate-gray teal-trimmed jacket over charcoal crew-neck t-shirt, solid dark navy backdrop #0d1522).
+Medium shot framing upper chest and face. Canonical manual alphabet letter 'Z' (LSC70 dataset):
+Dynamic sign executed in the air space in front of the chest:
+CANONICAL LSC70 ANATOMY & DYNAMICS:
+1. Fist formed with only the right index finger extended pointing forward toward the viewer.
+2. Motion: The index finger smoothly traces the three strokes of the letter 'Z' in mid-air:
+   - Stroke 1: Horizontal line from left to right.
+   - Stroke 2: Diagonal cut downward from right to left.
+   - Stroke 3: Horizontal line from left to right at the bottom.
+3. Pauses for 0.4 seconds at the terminal position displaying crisp pose before returning smoothly to restart the loop.
+Fluid trajectory without hesitation, accurate 5-finger anatomy, studio lighting, seamless 24 fps loop.
+`
 
 ---
 
