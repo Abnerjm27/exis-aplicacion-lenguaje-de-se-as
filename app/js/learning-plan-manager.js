@@ -15,8 +15,11 @@ class LearningPlanManager {
     plan_alphabet: {
       id: 'plan_alphabet',
       title: 'Dominio del Abecedario LSC',
-      rationale: 'Entrenamiento progresivo de las 10 configuraciones dactilológicas esenciales del corpus LSC70.',
-      signs: ['A', 'B', 'C', 'D', 'E', 'I', 'L', 'O', 'U', 'V']
+      rationale: 'Entrenamiento progresivo de las 24 configuraciones dactilológicas del corpus LSC70.',
+      signs: [
+        'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L',
+        'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'Z'
+      ]
     },
     plan_words: {
       id: 'plan_words',

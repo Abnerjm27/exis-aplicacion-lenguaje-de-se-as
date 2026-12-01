@@ -39,14 +39,19 @@ class ExamUIHelper {
     if (!videoEl && !webpEl) return;
 
     const signObj = this.lookupSignObject(signId);
-    if (signObj && signObj.preferStaticImage && signObj.image) {
+    const staticSrc = (signObj && signObj.preferStaticImage && signObj.image)
+      ? signObj.image
+      : (videoMode === 'real' && signObj && signObj.hasRealVideo === false
+        ? (signObj.realImage || signObj.image)
+        : null);
+    if (staticSrc) {
       if (videoEl) {
         videoEl.classList.add('hidden');
         try { videoEl.pause(); } catch (e) {}
       }
       if (webpEl) {
         webpEl.onerror = null;
-        webpEl.src = signObj.image;
+        webpEl.src = staticSrc;
         webpEl.classList.remove('hidden');
       }
       return;

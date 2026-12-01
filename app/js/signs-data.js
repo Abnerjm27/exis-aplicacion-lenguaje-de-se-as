@@ -234,46 +234,6 @@ const SIGNS_DATA = {
       trajectory: { enabled: false }
     },
     {
-      id: 'L',
-      name: 'Letra L',
-      category: 'letters',
-      desc: 'Dactilología LSC: Índice y pulgar extendidos en ángulo recto exacto de 90 grados, otros tres dedos cerrados.',
-      tip: 'Extiende el índice recto hacia arriba y el pulgar en horizontal formando una letra L. Mantén doblados los demás dedos.',
-      image: 'dataset_samples/L.jpg',
-      rules: { type: 'l_shape', height: 'any' },
-      trajectory: { enabled: false }
-    },
-    {
-      id: 'V',
-      name: 'Letra V',
-      category: 'letters',
-      desc: 'Dactilología LSC: Dedos índice y medio abiertos en ángulo formando la letra V, pulgar sujetando anular y meñique.',
-      tip: 'Levanta el dedo índice y el dedo medio en forma de V (símbolo de victoria). Mantén cerrados el anular y meñique.',
-      image: 'dataset_samples/V.jpg',
-      rules: { type: 'v_shape', height: 'any' },
-      trajectory: { enabled: false }
-    },
-    {
-      id: 'I',
-      name: 'Letra I',
-      category: 'letters',
-      desc: 'Dactilología LSC: Puño cerrado con el dedo meñique extendido verticalmente hacia arriba.',
-      tip: 'Cierra tu mano en puño y extiende únicamente el dedo meñique hacia arriba.',
-      image: 'dataset_samples/I.jpg',
-      rules: { type: 'pinky_up', height: 'any' },
-      trajectory: { enabled: false }
-    },
-    {
-      id: 'O',
-      name: 'Letra O',
-      category: 'letters',
-      desc: 'Dactilología LSC: Mano derecha elevada al lado de la mandíbula/boca con todos los dedos curvados en arco tocando la yema del pulgar para formar un círculo O visible.',
-      tip: 'Eleva tu mano derecha al lateral de tu barbilla/boca, curva los 4 dedos y junta sus puntas con el pulgar formando un círculo abierto O.',
-      image: 'dataset_samples/O.jpg',
-      rules: { type: 'o_shape', height: 'any' },
-      trajectory: { enabled: false }
-    },
-    {
       id: 'D',
       name: 'Letra D',
       category: 'letters',
@@ -304,7 +264,8 @@ const SIGNS_DATA = {
       tip: 'Levanta el índice recto, acerca el pulgar casi vertical junto a su base y dobla medio, anular y meñique sobre la palma.',
       image: 'img/letters/F_sol.jpg',
       solImage: 'img/letters/F_sol.jpg',
-      preferStaticImage: true,
+      realImage: 'dataset_samples/F.jpg',
+      hasRealVideo: false,
       hasAnime: true,
       rules: { type: 'f_shape', height: 'any' },
       trajectory: { enabled: false }
@@ -317,8 +278,9 @@ const SIGNS_DATA = {
       tip: 'Cierra tu puño con el pulgar plegado y proyecta el antebrazo hacia adelante separado del torso.',
       image: 'img/letters/G_sol.png',
       solImage: 'img/letters/G_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/G.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'g_shape', height: 'any' },
       trajectory: { enabled: false }
     },
@@ -330,9 +292,20 @@ const SIGNS_DATA = {
       tip: 'Gira la mano de lado frente a tu pecho, apunta el índice arriba, el pulgar al frente y cierra los otros tres dedos.',
       image: 'img/letters/H_sol.png',
       solImage: 'img/letters/H_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/H.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'h_shape', height: 'any' },
+      trajectory: { enabled: false }
+    },
+    {
+      id: 'I',
+      name: 'Letra I',
+      category: 'letters',
+      desc: 'Dactilología LSC: Puño cerrado con el dedo meñique extendido verticalmente hacia arriba.',
+      tip: 'Cierra tu mano en puño y extiende únicamente el dedo meñique hacia arriba.',
+      image: 'dataset_samples/I.jpg',
+      rules: { type: 'pinky_up', height: 'any' },
       trajectory: { enabled: false }
     },
     {
@@ -343,8 +316,9 @@ const SIGNS_DATA = {
       tip: 'Cierra el puño, extiende solo el meñique lateralmente y dibuja una curva en J frente a tu pecho.',
       image: 'img/letters/J_sol.png',
       solImage: 'img/letters/J_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/J.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'j_shape', height: 'any' },
       trajectory: { enabled: false }
     },
@@ -356,9 +330,21 @@ const SIGNS_DATA = {
       tip: 'Abre índice y medio en tijera lateral, apoya el pulgar entre ambos y cierra anular y meñique.',
       image: 'img/letters/K_sol.png',
       solImage: 'img/letters/K_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/K.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'k_shape', height: 'any' },
+      trajectory: { enabled: false }
+    },
+    {
+      id: 'L',
+      name: 'Letra L',
+      category: 'letters',
+      desc: 'Dactilología LSC: Índice y pulgar extendidos en ángulo recto exacto de 90 grados, otros tres dedos cerrados.',
+      tip: 'Extiende el índice recto hacia arriba y el pulgar en horizontal formando una letra L. Mantén doblados los demás dedos.',
+      image: 'dataset_samples/L.jpg',
+      solImage: 'img/letters/L_sol.png',
+      rules: { type: 'l_shape', height: 'any' },
       trajectory: { enabled: false }
     },
     {
@@ -369,8 +355,9 @@ const SIGNS_DATA = {
       tip: 'Flexiona la muñeca hacia abajo y separa índice, medio y anular en tres puntas dejando pulgar y meñique cerrados.',
       image: 'img/letters/M_sol.png',
       solImage: 'img/letters/M_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/M.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'm_shape', height: 'any' },
       trajectory: { enabled: false }
     },
@@ -382,9 +369,20 @@ const SIGNS_DATA = {
       tip: 'Flexiona la muñeca hacia abajo, abre índice y medio en V invertida y cierra anular, meñique y pulgar.',
       image: 'img/letters/N_sol.png',
       solImage: 'img/letters/N_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/N.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'n_shape', height: 'any' },
+      trajectory: { enabled: false }
+    },
+    {
+      id: 'O',
+      name: 'Letra O',
+      category: 'letters',
+      desc: 'Dactilología LSC: Mano derecha elevada al lado de la mandíbula/boca con todos los dedos curvados en arco tocando la yema del pulgar para formar un círculo O visible.',
+      tip: 'Eleva tu mano derecha al lateral de tu barbilla/boca, curva los 4 dedos y junta sus puntas con el pulgar formando un círculo abierto O.',
+      image: 'dataset_samples/O.jpg',
+      rules: { type: 'o_shape', height: 'any' },
       trajectory: { enabled: false }
     },
     {
@@ -464,6 +462,16 @@ const SIGNS_DATA = {
       trajectory: { enabled: false }
     },
     {
+      id: 'V',
+      name: 'Letra V',
+      category: 'letters',
+      desc: 'Dactilología LSC: Dedos índice y medio abiertos en ángulo formando la letra V, pulgar sujetando anular y meñique.',
+      tip: 'Levanta el dedo índice y el dedo medio en forma de V (símbolo de victoria). Mantén cerrados el anular y meñique.',
+      image: 'dataset_samples/V.jpg',
+      rules: { type: 'v_shape', height: 'any' },
+      trajectory: { enabled: false }
+    },
+    {
       id: 'W',
       name: 'Letra W',
       category: 'letters',
@@ -480,12 +488,13 @@ const SIGNS_DATA = {
       id: 'Z',
       name: 'Letra Z',
       category: 'letters',
-      desc: 'Dactilología LSC: Dedo índice extendido al frente trazando en el aire el recorrido diagonal en zigzag de la letra Z, con los demás dedos cerrados.',
-      tip: 'Extiende únicamente el dedo índice y dibuja el trazo de la letra Z en el aire frente a tu pecho.',
+      desc: 'Dactilología LSC: Dedos índice y medio juntos extendidos al frente trazando en el aire el recorrido diagonal en zigzag de la letra Z, con los demás dedos cerrados.',
+      tip: 'Junta el índice y el medio extendidos y dibuja el trazo de la letra Z en zigzag frente a tu torso.',
       image: 'img/letters/Z_sol.png',
       solImage: 'img/letters/Z_sol.png',
-      preferStaticImage: true,
-      hasAnime: false,
+      realImage: 'dataset_samples/Z.jpg',
+      hasRealVideo: false,
+      hasAnime: true,
       rules: { type: 'z_shape', height: 'any' },
       trajectory: { enabled: false }
     }

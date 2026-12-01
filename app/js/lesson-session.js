@@ -596,9 +596,14 @@ class LessonSessionController {
     const signObj = (typeof SIGNS_DATA !== 'undefined')
       ? [...(SIGNS_DATA.words || []), ...(SIGNS_DATA.letters || [])].find(s => s.id === signId)
       : null;
-    if (signObj && signObj.preferStaticImage && signObj.image) {
+    const staticSrc = (signObj && signObj.preferStaticImage && signObj.image)
+      ? signObj.image
+      : (this.#videoMode === 'real' && signObj && signObj.hasRealVideo === false
+        ? (signObj.realImage || signObj.image)
+        : null);
+    if (staticSrc) {
       if (videoEl) { videoEl.classList.add('hidden'); try { videoEl.pause(); } catch (e) {} }
-      if (webpEl) { webpEl.src = signObj.image; webpEl.classList.remove('hidden'); }
+      if (webpEl) { webpEl.src = staticSrc; webpEl.classList.remove('hidden'); }
       return;
     }
 

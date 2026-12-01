@@ -111,32 +111,44 @@ const VideoPlayer = (() => {
     return (found && found.preferStaticImage && found.image) ? found.image : null;
   }
 
+  function showStaticMedia(imagePath, badgeLabel) {
+    unfreezeWebp();
+    isUsingWebpFallback = true;
+    stopFallbackTimer();
+    showSpinner(false);
+    if (els.video) {
+      try { els.video.pause(); } catch (e) {}
+      els.video.classList.add('hidden');
+    }
+    if (els.webp) {
+      els.webp.src = `${imagePath}?v=${ASSET_VERSION}`;
+      els.webp.classList.remove('hidden');
+    }
+    if (els.badgeText) {
+      els.badgeText.textContent = badgeLabel;
+    }
+  }
+
   async function loadMedia(signId, mode, view) {
     showSpinner(true);
+    const signObj = getSignObject(signId);
     const staticImg = getStaticSignImage(signId);
     if (staticImg) {
-      unfreezeWebp();
-      isUsingWebpFallback = true;
-      stopFallbackTimer();
-      showSpinner(false);
-      if (els.video) {
-        try { els.video.pause(); } catch (e) {}
-        els.video.classList.add('hidden');
-      }
-      if (els.webp) {
-        els.webp.src = `${staticImg}?v=${ASSET_VERSION}`;
-        els.webp.classList.remove('hidden');
-      }
-      if (els.badgeText) {
-        els.badgeText.textContent = `Foto Oficial LSC70 · ${signId}`;
-      }
+      showStaticMedia(staticImg, `Foto Oficial LSC70 · ${signId}`);
       return;
+    }
+
+    if (mode === 'real' && signObj && signObj.hasRealVideo === false) {
+      const realPhoto = signObj.realImage || signObj.image;
+      if (realPhoto) {
+        showStaticMedia(realPhoto, `Foto Real LSC70 · ${signId}`);
+        return;
+      }
     }
 
     const paths = getMediaPaths(signId, mode, view);
 
     if (mode === 'anime') {
-      const signObj = getSignObject(signId);
       const exists = (signObj && signObj.hasAnime === false)
         ? false
         : await checkResourceExists(paths.mp4);
