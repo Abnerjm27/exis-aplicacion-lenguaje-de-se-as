@@ -233,6 +233,158 @@ class FingerFeedbackEngine {
     return { signId: sid, fingers, matchedCount, score, primaryHint };
   }
 
+  #result(score, hint, diag, diagnostics) {
+    return { score, hint, diag, diagnostics };
+  }
+
+  #validateStaticLetterF(state, diagInfo) {
+    if (!state.index.pointingUp) {
+      return this.#result(45, 'Mantén el dedo índice recto y vertical hacia arriba', '⚠️ Falta índice vertical (F)', diagInfo);
+    }
+    if (state.middle.extended || state.ring.extended || state.pinky.extended) {
+      return this.#result(52, 'Dobla los dedos medio, anular y meñique sobre la palma', '⚠️ Dobla los 3 dedos restantes (F)', diagInfo);
+    }
+    if (state.thumb.extended && !state.thumb.uprightClose) {
+      return this.#result(62, 'Acerca el pulgar al índice (no lo abras en L)', '⚠️ Pulgar pegado al índice (F)', diagInfo);
+    }
+    if (!state.thumb.uprightClose) {
+      return this.#result(68, 'Coloca el pulgar vertical junto al borde del índice', '⚠️ Alinea el pulgar en F', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra F LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterG(state, diagInfo) {
+    if (state.index.extended || state.middle.extended || state.ring.extended || state.pinky.extended || state.index.spanRatio > 1.55) {
+      return this.#result(48, 'Cierra completamente los 4 dedos formando un puño compacto', '⚠️ Cierra los dedos en puño (G)', diagInfo);
+    }
+    if (state.thumb.extended) {
+      return this.#result(58, 'Recoge el pulgar sobre los dedos (no lo dejes afuera como A)', '⚠️ Pulgar recogido en puño (G)', diagInfo);
+    }
+    return this.#result(95, '¡Excelente letra G LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterH(state, diagInfo) {
+    if (!state.index.pointingUp) {
+      return this.#result(45, 'Extiende tu dedo índice vertical hacia arriba', '⚠️ Falta índice vertical (H)', diagInfo);
+    }
+    if (state.middle.extended || state.ring.extended || state.pinky.extended) {
+      return this.#result(50, 'Dobla los dedos medio, anular y meñique en puño', '⚠️ Solo índice arriba y pulgar (H)', diagInfo);
+    }
+    if (!state.thumb.extended) {
+      return this.#result(62, 'Extiende el pulgar hacia el frente/lado (no hagas D)', '⚠️ Falta pulgar extendido (H)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra H LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterK(state, diagInfo) {
+    if (!state.index.extended || !state.middle.extended) {
+      return this.#result(45, 'Extiende índice y medio en tijera lateral', '⚠️ Extiende índice y medio (K)', diagInfo);
+    }
+    if (state.ring.extended || state.pinky.extended) {
+      return this.#result(50, 'Dobla completamente los dedos anular y meñique', '⚠️ Cierra anular y meñique (K)', diagInfo);
+    }
+    if (state.indexMiddleSpread <= 0.30) {
+      return this.#result(60, 'Separa el dedo índice y el dedo medio en tijera', '⚠️ Separa índice y medio (K)', diagInfo);
+    }
+    if (!state.thumb.inCleft) {
+      return this.#result(68, 'Coloca el pulgar entre el índice y el medio', '⚠️ Apoya el pulgar en la horquilla (K)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra K LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterM(state, diagInfo) {
+    if (!state.index.pointingDown || !state.middle.pointingDown || !state.ring.pointingDown) {
+      return this.#result(45, 'Flexiona la muñeca y apunta índice, medio y anular hacia abajo', '⚠️ 3 dedos hacia abajo (M)', diagInfo);
+    }
+    if (state.pinky.extended || state.thumb.extended) {
+      return this.#result(52, 'Mantén recogidos el meñique y el pulgar en la M', '⚠️ Recoge meñique y pulgar (M)', diagInfo);
+    }
+    if (state.indexMiddleSpread <= 0.18 || state.middleRingSpread <= 0.18) {
+      return this.#result(70, 'Separa los 3 dedos (índice, medio y anular) en tridente', '⚠️ Separa los 3 dedos (M)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra M LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterN(state, diagInfo) {
+    if (!state.index.pointingDown || !state.middle.pointingDown) {
+      return this.#result(45, 'Apunta únicamente índice y medio hacia abajo con la muñeca flexionada', '⚠️ Índice y medio hacia abajo (N)', diagInfo);
+    }
+    if (state.ring.extended || state.pinky.extended || state.thumb.extended) {
+      return this.#result(52, 'Recoge anular, meñique y pulgar (solo 2 dedos abajo en N)', '⚠️ Cierra anular, meñique y pulgar (N)', diagInfo);
+    }
+    if (state.indexMiddleSpread <= 0.20) {
+      return this.#result(70, 'Separa ligeramente índice y medio formando V invertida', '⚠️ Abre índice y medio (N)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra N LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterP(state, diagInfo) {
+    if (!state.middle.pointingDown) {
+      return this.#result(45, 'Apunta el dedo medio verticalmente hacia abajo bajo la mano', '⚠️ Dedo medio hacia abajo (P)', diagInfo);
+    }
+    if (state.index.extended || state.ring.extended || state.pinky.extended || state.thumb.extended) {
+      return this.#result(50, 'Dobla el índice y recoge anular, meñique y pulgar (solo dedo medio abajo)', '⚠️ Solo dedo medio abajo (P)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra P LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterQ(state, diagInfo) {
+    if (state.middle.extended || state.ring.extended || state.pinky.extended) {
+      return this.#result(48, 'Recoge los dedos medio, anular y meñique formando pico en Q', '⚠️ Cierra medio, anular y meñique (Q)', diagInfo);
+    }
+    if (!state.index.pinch) {
+      return this.#result(54, 'Junta la yema del pulgar y el dedo índice en pinza', '⚠️ Falta pinza pulgar-índice (Q)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra Q LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterR(state, diagInfo) {
+    if (!state.index.pointingUp || !state.middle.pointingUp) {
+      return this.#result(45, 'Levanta el índice y el dedo medio verticalmente hacia arriba', '⚠️ Índice y medio arriba (R)', diagInfo);
+    }
+    if (state.ring.extended || state.pinky.extended || state.thumb.extended) {
+      return this.#result(50, 'Cierra el pulgar, anular y meñique en la palma', '⚠️ Recoge pulgar, anular y meñique (R)', diagInfo);
+    }
+    if (state.indexMiddleSpread >= 0.34) {
+      return this.#result(64, 'Cruza o junta índice y medio (no los abras en V)', '⚠️ Junta o cruza índice y medio (R)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra R LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterS(state, diagInfo) {
+    if (state.index.extended || state.middle.extended || state.ring.extended || state.pinky.extended || state.index.spanRatio > 1.55) {
+      return this.#result(48, 'Cierra todos los dedos en un puño firme', '⚠️ Cierra los dedos en puño (S)', diagInfo);
+    }
+    if (state.thumb.extended || state.thumbToMiddlePipRatio >= 0.85) {
+      return this.#result(58, 'Cruza el pulgar horizontalmente por delante de los dedos (no lo dejes afuera como A)', '⚠️ Pulgar cruzado al frente (S)', diagInfo);
+    }
+    return this.#result(95, '¡Excelente letra S LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterT(state, diagInfo) {
+    if (state.index.extended || state.middle.extended || state.ring.extended || state.pinky.extended) {
+      return this.#result(48, 'Cierra índice, medio, anular y meñique en puño', '⚠️ Cierra los 4 dedos en puño (T)', diagInfo);
+    }
+    if (state.thumb.extended || !state.thumb.inCleft) {
+      return this.#result(56, 'Inserta el pulgar entre el dedo índice y el medio', '⚠️ Pulgar entre índice y medio (T)', diagInfo);
+    }
+    const score = state.thumb.betweenIndexMid ? 96 : 94;
+    return this.#result(score, '¡Excelente letra T LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
+  #validateStaticLetterW(state, diagInfo) {
+    if (!state.index.pointingUp || !state.middle.pointingUp || !state.ring.pointingUp) {
+      return this.#result(45, 'Levanta índice, medio y anular rectos hacia arriba formando una W', '⚠️ 3 dedos arriba (W)', diagInfo);
+    }
+    if (state.pinky.extended || state.thumb.extended) {
+      return this.#result(52, 'Recoge el meñique y sujétalo con el pulgar en la palma', '⚠️ Recoge meñique y pulgar (W)', diagInfo);
+    }
+    if (state.indexMiddleSpread <= 0.20 || state.middleRingSpread <= 0.20) {
+      return this.#result(70, 'Separa los 3 dedos en abanico formando la W', '⚠️ Separa índice, medio y anular (W)', diagInfo);
+    }
+    return this.#result(96, '¡Excelente letra W LSC!', `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`, diagInfo);
+  }
+
   #isBelowChestZone(lm, bodyAnchors) {
     const chestY = bodyAnchors && bodyAnchors.chest ? bodyAnchors.chest.y : null;
     return chestY !== null && lm[0].y > chestY + 0.28;
@@ -337,126 +489,34 @@ class FingerFeedbackEngine {
       return { score: 0, hint: 'Coloca tu mano frente a la cámara', diag: 'Sin datos de mano' };
     }
 
-    if (sid === 'J') {
-      return this.#validateDynamicLetterJ(lm, state, diagInfo, bodyAnchors);
-    }
-    if (sid === 'Z') {
-      return this.#validateDynamicLetterZ(lm, state, diagInfo, bodyAnchors);
-    }
-
-    let bonus = 0;
-    let penalty = 0;
-    let extraHint = '';
-
-    if (sid === 'F') {
-      if (state.index.pointingUp && state.thumb.uprightClose && state.middle.curled && state.ring.curled && state.pinky.curled) {
-        bonus += 10;
-      } else if (!state.index.pointingUp) {
-        penalty += 12;
-        extraHint = 'Mantén el dedo índice vertical hacia arriba';
-      }
-      if (state.thumb.extended && !state.thumb.uprightClose) {
-        penalty += 15;
-        extraHint = 'Acerca el pulgar al índice (no lo abras en L)';
-      }
-    } else if (sid === 'G') {
-      if (!state.thumb.extended && state.index.curled && state.middle.curled && state.ring.curled && state.pinky.curled) {
-        bonus += 8;
-      } else {
-        penalty += 12;
-        extraHint = 'Mantén el puño compacto con los 4 dedos y pulgar recogidos';
-      }
-    } else if (sid === 'H') {
-      if (state.index.pointingUp && state.thumb.extended && state.middle.curled && state.ring.curled && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 12;
-        extraHint = state.middle.extended
-          ? 'Dobla el dedo medio (solo índice arriba y pulgar al frente)'
-          : 'Apunta el índice arriba y el pulgar al frente/lado';
-      }
-    } else if (sid === 'K') {
-      if (state.indexMiddleSpread > 0.30 && state.thumb.inCleft && state.ring.curled && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 15;
-        extraHint = state.indexMiddleSpread <= 0.30
-          ? 'Separa índice y medio en tijera lateral'
-          : 'Coloca el pulgar entre índice y medio';
-      }
-    } else if (sid === 'M') {
-      if (state.index.pointingDown && state.middle.pointingDown && state.ring.pointingDown && state.indexMiddleSpread > 0.18 && state.middleRingSpread > 0.18 && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 12;
-        extraHint = 'Separa los 3 dedos (índice, medio y anular) hacia abajo en tridente';
-      }
-    } else if (sid === 'N') {
-      if (state.index.pointingDown && state.middle.pointingDown && state.indexMiddleSpread > 0.20 && state.ring.curled && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 12;
-        extraHint = state.ring.pointingDown
-          ? 'Recoge el anular (solo 2 dedos abajo en N)'
-          : 'Abre índice y medio hacia abajo en V invertida';
-      }
-    } else if (sid === 'P') {
-      if (state.middle.pointingDown && state.index.curled && state.ring.curled && state.pinky.curled) {
-        bonus += 8;
-      } else {
-        penalty += 12;
-        extraHint = state.index.pointingDown
-          ? 'Dobla el índice: deja solo el dedo medio colgando hacia abajo'
-          : 'Apunta el dedo medio hacia abajo con la mano inclinada';
-      }
-    } else if (sid === 'Q') {
-      if (state.index.pinch && state.middle.curled && state.ring.curled && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 12;
-        extraHint = 'Junta pulgar e índice en pinza cerrando los demás dedos';
-      }
-    } else if (sid === 'R') {
-      if (state.index.pointingUp && state.middle.pointingUp && state.indexMiddleSpread < 0.34 && state.ring.curled && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 12;
-        extraHint = 'Cruza el dedo índice y el medio juntos hacia arriba';
-      }
-    } else if (sid === 'S') {
-      if (!state.thumb.extended && state.thumbToMiddlePipRatio < 0.85 && state.index.curled && state.middle.curled && state.ring.curled && state.pinky.curled) {
-        bonus += 8;
-      } else {
-        penalty += 12;
-        extraHint = 'Cierra el puño firme con el pulgar doblado al frente';
-      }
-    } else if (sid === 'T') {
-      if (state.thumb.betweenIndexMid && state.index.curled && state.middle.curled) {
-        bonus += 10;
-      } else if (state.thumb.inCleft && state.index.curled && state.middle.curled) {
-        bonus += 8;
-      }
-      if (state.thumb.extended && !state.thumb.inCleft) {
-        penalty += 15;
-        extraHint = 'Inserta el pulgar entre el dedo índice y el medio';
-      }
-    } else if (sid === 'W') {
-      if (state.index.pointingUp && state.middle.pointingUp && state.ring.pointingUp && state.indexMiddleSpread > 0.20 && state.middleRingSpread > 0.20 && state.pinky.curled) {
-        bonus += 10;
-      } else {
-        penalty += 12;
-        extraHint = 'Separa índice, medio y anular formando una W';
-      }
+    const validators = {
+      F: () => this.#validateStaticLetterF(state, diagInfo),
+      G: () => this.#validateStaticLetterG(state, diagInfo),
+      H: () => this.#validateStaticLetterH(state, diagInfo),
+      K: () => this.#validateStaticLetterK(state, diagInfo),
+      M: () => this.#validateStaticLetterM(state, diagInfo),
+      N: () => this.#validateStaticLetterN(state, diagInfo),
+      P: () => this.#validateStaticLetterP(state, diagInfo),
+      Q: () => this.#validateStaticLetterQ(state, diagInfo),
+      R: () => this.#validateStaticLetterR(state, diagInfo),
+      S: () => this.#validateStaticLetterS(state, diagInfo),
+      T: () => this.#validateStaticLetterT(state, diagInfo),
+      W: () => this.#validateStaticLetterW(state, diagInfo),
+      J: () => this.#validateDynamicLetterJ(lm, state, diagInfo, bodyAnchors),
+      Z: () => this.#validateDynamicLetterZ(lm, state, diagInfo, bodyAnchors)
+    };
+    if (validators[sid]) {
+      return validators[sid]();
     }
 
-    const rawScore = diagInfo.matchedCount === 5 ? 92 + bonus - penalty : Math.min(82, diagInfo.score + Math.round(bonus / 2) - penalty);
+    const rawScore = diagInfo.matchedCount === 5 ? 92 : Math.min(82, diagInfo.score);
     const finalScore = Math.max(10, Math.min(99, rawScore));
     const hint = finalScore >= 85
       ? `¡Excelente letra ${sid} LSC!`
-      : (extraHint || diagInfo.primaryHint);
+      : diagInfo.primaryHint;
     const diag = `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`;
 
-    return { score: finalScore, hint, diag, diagnostics: diagInfo };
+    return this.#result(finalScore, hint, diag, diagInfo);
   }
 }
 
