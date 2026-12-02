@@ -103,7 +103,8 @@
         "N",
         "E",
         "R",
-        "J"
+        "J",
+        "Z"
       ],
       "customPlans": [],
       "examHistory": [],
@@ -203,9 +204,17 @@
           "lastPracticedIso": "2026-11-25T05:34:09Z",
           "nextReviewIso": "2026-11-26T05:34:09Z",
           "masteryPct": 100
+        },
+        "Z": {
+          "box": 2,
+          "attempts": 1,
+          "successes": 1,
+          "lastPracticedIso": "2026-12-01T23:43:43Z",
+          "nextReviewIso": "2026-12-02T23:43:43Z",
+          "masteryPct": 100
         }
       },
-      "lastUpdated": "2026-11-25T05:34:11Z"
+      "lastUpdated": "2026-12-01T23:43:43Z"
     }
   ]
 }
