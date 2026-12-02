@@ -233,12 +233,115 @@ class FingerFeedbackEngine {
     return { signId: sid, fingers, matchedCount, score, primaryHint };
   }
 
-  evaluateLetter(signId, lm) {
+  #isBelowChestZone(lm, bodyAnchors) {
+    const chestY = bodyAnchors && bodyAnchors.chest ? bodyAnchors.chest.y : null;
+    return chestY !== null && lm[0].y > chestY + 0.28;
+  }
+
+  #validateDynamicLetterJ(lm, state, diagInfo, bodyAnchors = null) {
+    if (!state.pinky.extended) {
+      return {
+        score: 42,
+        hint: 'Extiende únicamente el dedo meñique para trazar la J',
+        diag: '⚠️ Falta meñique extendido (J)',
+        diagnostics: diagInfo
+      };
+    }
+    if (state.index.extended || state.middle.extended || state.ring.extended) {
+      return {
+        score: 48,
+        hint: 'Cierra índice, medio y anular en puño (solo meñique extendido)',
+        diag: '⚠️ Solo meñique extendido (J)',
+        diagnostics: diagInfo
+      };
+    }
+    if (state.thumb.extended) {
+      return {
+        score: 52,
+        hint: 'Recoge el pulgar sobre el puño (no hagas Y)',
+        diag: '⚠️ Recoge el pulgar (J)',
+        diagnostics: diagInfo
+      };
+    }
+    if (this.#isBelowChestZone(lm, bodyAnchors)) {
+      return {
+        score: 55,
+        hint: 'Eleva tu mano al pecho superior para trazar la J',
+        diag: '⚠️ Sube la mano al pecho (J)',
+        diagnostics: diagInfo
+      };
+    }
+    const bonus = Math.abs(state.pinky.dx) >= Math.abs(state.pinky.dy) * 0.25 ? 7 : 3;
+    return {
+      score: Math.min(99, 92 + bonus),
+      hint: '¡Excelente letra J LSC!',
+      diag: `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`,
+      diagnostics: diagInfo
+    };
+  }
+
+  #validateDynamicLetterZ(lm, state, diagInfo, bodyAnchors = null) {
+    if (!state.index.extended) {
+      return {
+        score: 42,
+        hint: 'Extiende el dedo índice (o índice y medio juntos) para trazar la Z',
+        diag: '⚠️ Falta índice extendido (Z)',
+        diagnostics: diagInfo
+      };
+    }
+    if (state.ring.extended || state.pinky.extended) {
+      return {
+        score: 48,
+        hint: 'Cierra anular y meñique en puño para trazar la Z',
+        diag: '⚠️ Cierra anular y meñique (Z)',
+        diagnostics: diagInfo
+      };
+    }
+    if (state.middle.extended && !state.indexMiddleJoined) {
+      return {
+        score: 52,
+        hint: 'Junta índice y medio (no los abras en V) para trazar la Z',
+        diag: '⚠️ Junta los dedos (parece V)',
+        diagnostics: diagInfo
+      };
+    }
+    if (state.thumb.extended) {
+      return {
+        score: 54,
+        hint: 'Recoge el pulgar en la palma (no hagas L)',
+        diag: '⚠️ Recoge el pulgar (Z)',
+        diagnostics: diagInfo
+      };
+    }
+    if (this.#isBelowChestZone(lm, bodyAnchors)) {
+      return {
+        score: 55,
+        hint: 'Eleva tu mano frente al pecho para trazar la Z',
+        diag: '⚠️ Sube la mano al pecho (Z)',
+        diagnostics: diagInfo
+      };
+    }
+    return {
+      score: 96,
+      hint: '¡Excelente letra Z LSC!',
+      diag: `${diagInfo.matchedCount}/5 dedos · ${diagInfo.primaryHint}`,
+      diagnostics: diagInfo
+    };
+  }
+
+  evaluateLetter(signId, lm, bodyAnchors = null) {
     const sid = String(signId || '').toUpperCase();
     const state = FingerFeedbackEngine.extractFingerState(lm);
     const diagInfo = this.getFingerDiagnostics(sid, lm);
     if (!state || !diagInfo) {
       return { score: 0, hint: 'Coloca tu mano frente a la cámara', diag: 'Sin datos de mano' };
+    }
+
+    if (sid === 'J') {
+      return this.#validateDynamicLetterJ(lm, state, diagInfo, bodyAnchors);
+    }
+    if (sid === 'Z') {
+      return this.#validateDynamicLetterZ(lm, state, diagInfo, bodyAnchors);
     }
 
     let bonus = 0;
@@ -271,13 +374,6 @@ class FingerFeedbackEngine {
         extraHint = state.middle.extended
           ? 'Dobla el dedo medio (solo índice arriba y pulgar al frente)'
           : 'Apunta el índice arriba y el pulgar al frente/lado';
-      }
-    } else if (sid === 'J') {
-      if (state.pinky.extended && state.index.curled && state.middle.curled && state.ring.curled && Math.abs(state.pinky.dx) >= Math.abs(state.pinky.dy) * 0.25) {
-        bonus += 10;
-      } else if (state.index.extended || state.middle.extended || state.ring.extended) {
-        penalty += 12;
-        extraHint = 'Mantén solo el meñique extendido para trazar la J';
       }
     } else if (sid === 'K') {
       if (state.indexMiddleSpread > 0.30 && state.thumb.inCleft && state.ring.curled && state.pinky.curled) {
@@ -350,18 +446,6 @@ class FingerFeedbackEngine {
       } else {
         penalty += 12;
         extraHint = 'Separa índice, medio y anular formando una W';
-      }
-    } else if (sid === 'Z') {
-      const isZSingle = state.index.extended && !state.middle.extended && state.ring.curled && state.pinky.curled;
-      const isZJoinedTwo = state.indexMiddleJoined && state.ring.curled && state.pinky.curled;
-      if (isZSingle || isZJoinedTwo) {
-        bonus += 8;
-      } else if (state.middle.extended && !state.indexMiddleJoined) {
-        penalty += 14;
-        extraHint = 'Junta los dedos (no los abras en V) para trazar la Z';
-      } else {
-        penalty += 12;
-        extraHint = 'Extiende el índice (o índice y medio juntos) para trazar la Z';
       }
     }
 

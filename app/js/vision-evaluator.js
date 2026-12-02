@@ -488,7 +488,7 @@ const VisionEvaluator = (() => {
       ['F', 'G', 'H', 'J', 'K', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'W', 'Z'].includes(signId) &&
       window.FingerFeedbackEngine
     ) {
-      const fRes = window.FingerFeedbackEngine.evaluateLetter(signId, lm);
+      const fRes = window.FingerFeedbackEngine.evaluateLetter(signId, lm, bodyAnchors);
       score = fRes.score;
       hint = fRes.hint;
       diag = fRes.diag;

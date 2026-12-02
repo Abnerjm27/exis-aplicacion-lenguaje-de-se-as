@@ -5,8 +5,8 @@ const path = require('path');
 const { FingerFeedbackEngine } = require('../app/js/finger-feedback-engine.js');
 const { SRSClient } = require('../app/js/srs-client.js');
 
-// Cargar SIGNS_DATA en global.window para SRSClient.getAllValidSignIds
-global.window = global.window || {};
+// Cargar SIGNS_DATA, BodyAnchorDetector y TrajectoryTracker en global.window
+global.window = global.window || global;
 global.localStorage = (() => {
   const store = {};
   return {
@@ -16,6 +16,8 @@ global.localStorage = (() => {
   };
 })();
 eval(fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'signs-data.js'), 'utf8'));
+eval(fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'body-anchor-detector.js'), 'utf8'));
+eval(fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'trajectory-tracker.js'), 'utf8'));
 
 function makeBaseHand() {
   // 21 landmarks con muñeca en (0.5, 0.7) y MCP medio en (0.5, 0.5) => palmScale = 0.2
@@ -47,6 +49,10 @@ function extendDown(lm, mcp, pip, tip, xOffset = 0) {
   // Para dedos hacia abajo, wrist arriba (y=0.30) y MCP en y=0.50
   lm[pip] = { x: base.x + xOffset * 0.4, y: base.y + 0.12 };
   lm[tip] = { x: base.x + xOffset, y: base.y + 0.24 };
+}
+
+function translateHand(lm, dx, dy) {
+  return lm.map(p => ({ x: p.x + dx, y: p.y + dy }));
 }
 
 function makeHandFacingDown() {
@@ -110,18 +116,39 @@ lmHBadV[4] = { x: 0.30, y: 0.55 };
 assert.ok(engine.evaluateLetter('H', lmHBadV).score < 85, 'H debe rechazar dedo medio extendido (V)');
 console.log('  ✅ [PASS] 3. Letra H aprobada y rechaza puño y V.');
 
-// 5. Letra J: meñique extendido lateralmente, rechaza U (índice + meñique)
+// 5. Letra J: validación secuencial de posición de mano (<60 en poses erróneas) + movimiento (3 waypoints)
 const lmJ = makeBaseHand();
 lmJ[18] = { x: 0.68, y: 0.51 };
 lmJ[20] = { x: 0.78, y: 0.48 };
-const resJ = engine.evaluateLetter('J', lmJ);
-assert.ok(resJ.score >= 85, `J positiva esperada >= 85, obtuvo ${resJ.score}`);
+const chestAnchorOk = { chest: { x: 0.5, y: 0.65, detected: true } };
+const chestAnchorTooHigh = { chest: { x: 0.5, y: 0.20, detected: true } };
+const resJ = engine.evaluateLetter('J', lmJ, chestAnchorOk);
+assert.ok(resJ.score >= 85, `J positiva en zona de pecho esperada >= 85, obtuvo ${resJ.score}`);
+assert.ok(engine.evaluateLetter('J', makeBaseHand(), chestAnchorOk).score < 60, 'J debe bloquear puño cerrado (<60)');
 const lmJBadU = makeBaseHand();
 extendUp(lmJBadU, 5, 6, 8);
 lmJBadU[18] = { x: 0.68, y: 0.51 };
 lmJBadU[20] = { x: 0.78, y: 0.48 };
-assert.ok(engine.evaluateLetter('J', lmJBadU).score < 85, 'J debe rechazar índice extendido (U)');
-console.log('  ✅ [PASS] 4. Letra J aprobada y rechaza U.');
+assert.ok(engine.evaluateLetter('J', lmJBadU, chestAnchorOk).score < 60, 'J debe bloquear U (<60)');
+const lmJBadY = makeBaseHand();
+lmJBadY[4] = { x: 0.25, y: 0.55 };
+lmJBadY[18] = { x: 0.68, y: 0.51 };
+lmJBadY[20] = { x: 0.78, y: 0.48 };
+assert.ok(engine.evaluateLetter('J', lmJBadY, chestAnchorOk).score < 60, 'J debe bloquear pulgar extendido Y (<60)');
+assert.ok(engine.evaluateLetter('J', lmJ, chestAnchorTooHigh).score < 60, 'J fuera de altura corporal debe bloquear (<60)');
+
+const signJObj = window.SIGNS_DATA.letters.find(l => l.id === 'J');
+window.TrajectoryTracker.start(signJObj);
+window.TrajectoryTracker.setBodyAnchorOverride(chestAnchorOk);
+const jPts = window.TrajectoryTracker.getDynamicPoints();
+assert.strictEqual(jPts.length, 3, 'J debe generar 3 puntos dinámicos');
+jPts.forEach(pt => {
+  const frameLm = translateHand(lmJ, pt.x - lmJ[20].x, pt.y - lmJ[20].y);
+  assert.ok(engine.evaluateLetter('J', frameLm, chestAnchorOk).score >= 85, 'Postura J debe aprobar en cada punto');
+  window.TrajectoryTracker.update([frameLm], 640, 480);
+});
+assert.strictEqual(window.TrajectoryTracker.isCompleted(), true, 'J debe completar los 3 waypoints de trayectoria');
+console.log('  ✅ [PASS] 4. Letra J verificada (posición estática estricta <60 en fallos + 3 waypoints).');
 
 // 6. Letra K: índice y medio en tijera con pulgar en horquilla, rechaza R estrecha
 const lmK = makeBaseHand();
@@ -218,14 +245,37 @@ assert.ok(engine.evaluateLetter('W', lmM).score < 85, 'W debe rechazar 3 dedos a
 
 const lmZSingle = makeBaseHand();
 extendUp(lmZSingle, 5, 6, 8);
-assert.ok(engine.evaluateLetter('Z', lmZSingle).score >= 85, 'Z con índice único esperada >= 85');
+assert.ok(engine.evaluateLetter('Z', lmZSingle, chestAnchorOk).score >= 85, 'Z con índice único en pecho esperada >= 85');
 const lmZTwoJoined = makeBaseHand();
 extendUp(lmZTwoJoined, 5, 6, 8, 0.01);
 extendUp(lmZTwoJoined, 9, 10, 12, -0.02); // índice + medio juntos (LSC70 Z.jpg)
-assert.ok(engine.evaluateLetter('Z', lmZTwoJoined).score >= 85, 'Z con índice y medio juntos LSC70 esperada >= 85');
-assert.ok(engine.evaluateLetter('Z', lmNV).score < 85, 'Z debe rechazar V abierta');
-assert.ok(engine.evaluateLetter('Z', makeBaseHand()).score < 85, 'Z debe rechazar puño cerrado');
-console.log('  ✅ [PASS] 9. Lote 2 (Q, R, S, T, W, Z) aprobado con pares de confusión.');
+assert.ok(engine.evaluateLetter('Z', lmZTwoJoined, chestAnchorOk).score >= 85, 'Z con índice y medio juntos LSC70 esperada >= 85');
+assert.ok(engine.evaluateLetter('Z', lmNV, chestAnchorOk).score < 60, 'Z debe bloquear V abierta (<60)');
+assert.ok(engine.evaluateLetter('Z', makeBaseHand(), chestAnchorOk).score < 60, 'Z debe bloquear puño cerrado (<60)');
+const lmZBadL = makeBaseHand();
+extendUp(lmZBadL, 5, 6, 8);
+lmZBadL[4] = { x: 0.25, y: 0.56 };
+assert.ok(engine.evaluateLetter('Z', lmZBadL, chestAnchorOk).score < 60, 'Z debe bloquear pulgar abierto en L (<60)');
+assert.ok(engine.evaluateLetter('Z', lmWB, chestAnchorOk).score < 60, 'Z debe bloquear palma abierta (<60)');
+assert.ok(engine.evaluateLetter('Z', lmZTwoJoined, chestAnchorTooHigh).score < 60, 'Z fuera de altura corporal debe bloquear (<60)');
+
+const signZObj = window.SIGNS_DATA.letters.find(l => l.id === 'Z');
+window.TrajectoryTracker.start(signZObj);
+window.TrajectoryTracker.setBodyAnchorOverride(chestAnchorOk);
+const zPts = window.TrajectoryTracker.getDynamicPoints();
+assert.strictEqual(zPts.length, 4, 'Z debe generar 4 puntos dinámicos en zigzag');
+const lmZTrace = makeBaseHand();
+// Mano LSC70 real de Z (índice y medio extendidos juntos en diagonal al frente)
+lmZTrace[5] = { x: 0.44, y: 0.52 }; lmZTrace[6] = { x: 0.37, y: 0.50 }; lmZTrace[8] = { x: 0.28, y: 0.48 };
+lmZTrace[9] = { x: 0.50, y: 0.53 }; lmZTrace[10] = { x: 0.42, y: 0.51 }; lmZTrace[12] = { x: 0.33, y: 0.49 };
+zPts.forEach(pt => {
+  const frameLm = translateHand(lmZTrace, pt.x - lmZTrace[8].x, pt.y - lmZTrace[8].y);
+  const resStep = engine.evaluateLetter('Z', frameLm, chestAnchorOk);
+  assert.ok(resStep.score >= 85, `Postura Z debe aprobar en cada vértice (obtuvo ${resStep.score}: ${resStep.hint})`);
+  window.TrajectoryTracker.update([frameLm], 640, 480);
+});
+assert.strictEqual(window.TrajectoryTracker.isCompleted(), true, 'Z debe completar los 4 vértices en zigzag');
+console.log('  ✅ [PASS] 9. Lote 2 (Q, R, S, T, W) + Z secuencial (posición <60 en fallos + 4 waypoints) verificados.');
 
 // 11. Trayectorias dinámicas MediaPipe en SIGNS_DATA para letras J y Z
 const letterJ = window.SIGNS_DATA.letters.find(l => l.id === 'J');
